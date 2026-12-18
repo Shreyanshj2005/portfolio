@@ -1,0 +1,6 @@
+- Complete Shreyansh's single-page portfolio, project detail pages, and responsive styling.
+- Use the confirmed 7.42 CGPA consistently in portfolio copy.
+- Offer the uploaded CV screenshot as a faithful PDF download after Shreyansh approved its use unchanged.
+- Upload the supplied portrait, event photos, and certificate; create a resume PDF from the supplied CV image.
+- Securely store contact messages in Lovable Cloud and validate submission plus owner notification.
+- Check the preview on desktop and mobile, then fix reported build or runtime errors.

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, Linkedin, Mail, Send } from "lucide-react";
+import { CheckCircle2, Github, Mail, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
 import { profile } from "@/data/portfolio";
@@ -86,12 +86,12 @@ export function ContactSection() {
           </li>
           <li>
             <a
-              href={profile.linkedin}
+              href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3 rounded-xl py-2 hover:text-primary"
             >
-              <Linkedin className="size-5" /> LinkedIn profile
+              <Github className="size-5" /> GitHub profile
             </a>
           </li>
         </ul>

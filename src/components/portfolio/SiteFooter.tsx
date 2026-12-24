@@ -1,4 +1,4 @@
-import { Download, Linkedin, Mail } from "lucide-react";
+import { Download, Github, Mail } from "lucide-react";
 
 import { navItems, profile } from "@/data/portfolio";
 import { Link } from "@tanstack/react-router";
@@ -36,13 +36,13 @@ export function SiteFooter() {
           </li>
           <li>
             <a
-              href={profile.linkedin}
+              href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn profile"
+              aria-label="GitHub profile"
               className="inline-flex size-10 items-center justify-center rounded-full border border-border hover:bg-accent"
             >
-              <Linkedin className="size-4" />
+              <Github className="size-4" />
             </a>
           </li>
           <li>

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { ContactSection } from "@/components/portfolio/ContactForm";
+import { ProjectsSection } from "@/components/portfolio/ProjectsSection";
 import { Hero } from "@/components/portfolio/Hero";
 import { PageShell } from "@/components/portfolio/PageShell";
 import {
@@ -9,7 +10,6 @@ import {
   EducationSection,
   EventsSection,
   ExperienceSection,
-  ProjectsSection,
   SkillsSection,
 } from "@/components/portfolio/Sections";
 import { profile } from "@/data/portfolio";
@@ -33,11 +33,11 @@ function Index() {
   return (
     <PageShell>
       <Hero />
+      <ProjectsSection />
       <AboutSection />
       <EducationSection />
       <SkillsSection />
       <ExperienceSection />
-      <ProjectsSection />
       <CertificationsSection />
       <EventsSection />
       <ContactSection />

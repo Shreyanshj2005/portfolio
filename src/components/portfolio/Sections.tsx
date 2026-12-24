@@ -1,5 +1,4 @@
-import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, ExternalLink, GraduationCap } from "lucide-react";
+import { ExternalLink, GraduationCap } from "lucide-react";
 
 import {
   achievements,
@@ -8,7 +7,6 @@ import {
   events,
   experience,
   profile,
-  projects,
   skillGroups,
 } from "@/data/portfolio";
 
@@ -132,42 +130,6 @@ export function ExperienceSection() {
           </ul>
         </div>
       </div>
-    </Section>
-  );
-}
-
-export function ProjectsSection() {
-  return (
-    <Section
-      id="projects"
-      title="Projects"
-      intro="Open a project for what I built, what it uses and where to see it."
-    >
-      <ul className="grid gap-5 md:grid-cols-2">
-        {projects.map((project) => (
-          <li key={project.slug}>
-            <Link
-              to="/projects/$slug"
-              params={{ slug: project.slug }}
-              className="group flex h-full flex-col rounded-3xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <p className="text-sm text-muted-foreground">{project.kind}</p>
-                <ArrowUpRight className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
-              </div>
-              <h3 className="font-display mt-3 text-2xl font-semibold tracking-tight">
-                {project.title}
-              </h3>
-              <p className="mt-2 flex-1 text-muted-foreground">{project.tagline}</p>
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {project.stack.map((item) => (
-                  <Chip key={item}>{item}</Chip>
-                ))}
-              </ul>
-            </Link>
-          </li>
-        ))}
-      </ul>
     </Section>
   );
 }

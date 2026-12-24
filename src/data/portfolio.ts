@@ -1,17 +1,16 @@
-// Editable portfolio content. Every fact here comes from Shreyansh's CV and the
-// photos he supplied; edit this file to update the site.
-
+// Portfolio content based on the CV, supplied photos and public GitHub projects.
 export const profile = {
   name: "Shreyansh Jaiswal",
-  role: "AI/ML & software development student",
+  role: "AI/ML & full-stack development",
   location: "Noida, India",
   email: "jaiswalshreyansh259@gmail.com",
+  github: "https://github.com/Shreyanshj2005",
   linkedin: "https://www.linkedin.com/in/shreyansh-jaiswal-30a17a315",
   resume: "/resume.pdf",
   resumeFileName: "Shreyansh-Jaiswal-Resume.pdf",
   cgpa: "7.42",
   summary:
-    "B.Tech Computer Science student focused on AI/ML, Python and practical software development. I build web applications, CRM workflows, data-driven ML projects and AI-oriented prototypes.",
+    "I’m a computer science student building tools for everyday work. My projects include a Hindi voice interface for job seekers and a search tool that shows the evidence behind each answer.",
   about: [
     "I'm a third-year B.Tech student on the AI-ML track at APJ Abdul Kalam Technical University, Lucknow. I like turning ideas into working software: a CRM that routes counselling leads, a Wi-Fi sensing prototype, an intent-based payment concept.",
     "I'm comfortable with Python, NumPy, Pandas and scikit-learn, and I work with Supabase, Git and cloud tools on the web side. I'm looking for an AI/ML or software engineering internship where I can apply these skills on real problems.",
@@ -76,7 +75,10 @@ export const skillGroups = [
     label: "Web & backend",
     items: ["HTML", "CSS", "Responsive UI", "Supabase", "Basic API/backend concepts"],
   },
-  { label: "Tools & cloud", items: ["Git", "GitHub", "VS Code", "Hostinger", "Google Cloud tools"] },
+  {
+    label: "Tools & cloud",
+    items: ["Git", "GitHub", "VS Code", "Hostinger", "Google Cloud tools"],
+  },
   {
     label: "Core",
     items: ["Data structures", "Problem solving", "OOP", "Debugging", "Data handling"],
@@ -103,7 +105,9 @@ export interface ProjectLink {
   href: string;
 }
 
+export type Category = "AI & ML" | "Full-stack" | "IoT";
 export interface Project {
+  category: Category;
   slug: string;
   title: string;
   kind: string;
@@ -114,9 +118,81 @@ export interface Project {
   links: readonly ProjectLink[];
 }
 
+function source(repo: string) {
+  return { label: "GitHub repository", href: `${profile.github}/${repo}` };
+}
+
 export const projects: readonly Project[] = [
   {
+    slug: "saksham-ai",
+    title: "SAKSHAM AI",
+    category: "AI & ML",
+    kind: "Hackathon prototype",
+    tagline: "Job seekers can describe their skills in Hindi and turn a spoken profile into a CV.",
+    summary:
+      "Filling out a long form can be a barrier to applying for work. For the Graftcode hackathon, I built a voice-first application flow with text input and gesture controls.",
+    highlights: [
+      "Asked workers to confirm details before using them in a downloadable PDF résumé.",
+      "Mapped hand landmarks to cursor movement, pinch clicks and an open-palm pause.",
+      "Broke job matches down by skills, location and pay so workers can see why a role fits.",
+    ],
+    stack: ["MediaPipe", "Python", "Graftcode", "Web Speech API"],
+    links: [source("SAKSHAM-AI")],
+  },
+  {
+    slug: "companybrain",
+    title: "CompanyBrain",
+    category: "AI & ML",
+    kind: "Knowledge search prototype",
+    tagline:
+      "Search company notes and trace an answer back to the people, projects and sources behind it.",
+    summary:
+      "I wanted readers to be able to check an answer against the original material. CompanyBrain connects a FastAPI search service to a knowledge graph and returns evidence alongside responses.",
+    highlights: [
+      "Separated document ingestion, graph building and search into individual endpoints.",
+      "Exposed entities and relationships so readers can explore connections across sources.",
+      "Handled empty retrieval results with an explicit insufficient-evidence response.",
+    ],
+    stack: ["Python", "FastAPI", "Cognee", "Knowledge graphs"],
+    links: [source("CompanyBrain")],
+  },
+  {
+    slug: "digital-udhaar-khata",
+    title: "Digital Udhaar Khata",
+    category: "Full-stack",
+    kind: "Business application",
+    tagline:
+      "Shopkeepers can track credit sales, partial payments and upcoming dues in one ledger.",
+    summary:
+      "A single customer may have several bills and pay in instalments. I built a customer ledger that brings those entries together and helps the shopkeeper plan follow-ups.",
+    highlights: [
+      "Connected bills and payment records to individual customer accounts.",
+      "Added a reminder queue with business-specific WhatsApp settings.",
+      "Kept transaction history available when settled customers are archived and restored.",
+    ],
+    stack: ["TypeScript", "Supabase", "Node.js", "WhatsApp"],
+    links: [source("khata")],
+  },
+  {
+    slug: "indian-institute",
+    title: "Indian Institute",
+    category: "Full-stack",
+    kind: "Education platform",
+    tagline:
+      "A course catalogue and enquiry flow for students, with an admissions workspace for staff.",
+    summary:
+      "I built a public site for a computer training institute in Sultanpur alongside a workspace for managing student records, enrolment and attendance.",
+    highlights: [
+      "Organised course information and connected student enquiries to the institute’s workflow.",
+      "Linked attendance to course admissions so each enrolment has its own record.",
+      "Distinguished late and excused attendance from absences.",
+    ],
+    stack: ["React", "TanStack Start", "TypeScript", "Supabase"],
+    links: [source("indian-institute")],
+  },
+  {
     slug: "trustway-career-guidance-crm",
+    category: "Full-stack",
     title: "Trustway Career Guidance CRM",
     kind: "Full-stack web app",
     tagline: "Managing and distributing counselling leads with role-based access.",
@@ -132,6 +208,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "wifi-sentinel",
+    category: "IoT",
     title: "Wi-Fi Sentinel",
     kind: "Sensing prototype",
     tagline: "Wi-Fi CSI/RSSI sensing for security and environment monitoring.",
@@ -149,6 +226,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "paytm-intentpay-ai",
+    category: "AI & ML",
     title: "Paytm IntentPay AI",
     kind: "Hackathon concept",
     tagline: "Pay by saying what you want to do, not by tapping through screens.",
@@ -163,6 +241,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "leadpilot",
+    category: "AI & ML",
     title: "LeadPilot",
     kind: "AI workflow design",
     tagline: "An AI-agent workflow for marketing campaigns and company discovery.",
@@ -177,6 +256,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "machine-learning-projects",
+    category: "AI & ML",
     title: "Machine Learning Projects",
     kind: "Data science",
     tagline: "Supervised ML workflows on real-world style datasets.",
@@ -207,7 +287,8 @@ export const certifications: readonly Certification[] = [
     detail:
       "Certificate of participation in an online course held 19–23 August 2024 (7 hours 30 minutes).",
     image: "/images/isro-ai-certificate.jpg",
-    imageAlt: "ISRO IIRS certificate of participation for the AI/ML for Geodata Analysis online course",
+    imageAlt:
+      "ISRO IIRS certificate of participation for the AI/ML for Geodata Analysis online course",
     verifyUrl: "https://isrolms.iirs.gov.in/mod/customcert/verify_certificate.php",
   },
   {
@@ -258,11 +339,11 @@ export const events: readonly EventItem[] = [
 ] as const;
 
 export const navItems = [
+  { id: "projects", label: "Projects" },
   { id: "about", label: "About" },
   { id: "education", label: "Education" },
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
   { id: "certifications", label: "Certifications" },
   { id: "events", label: "Events" },
   { id: "contact", label: "Contact" },
